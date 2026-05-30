@@ -36,7 +36,7 @@ namespace Lab_5
             e.Graphics.DrawRectangle(Pens.Red, 50, 50, 100, 60);
 
             Point[] romb =
-            {
+              {
                 new Point(250 , 50),
                 new Point(300 , 100),
                 new Point(250 , 150),
@@ -84,10 +84,22 @@ namespace Lab_5
                 new Point (710, 200),
 
             };
+            
 
             e.Graphics.FillPolygon(Brushes.Green, triangle3);
 
             e.Graphics.FillRectangle(Brushes.Brown, 790, 200, 20, 40);
+
+            //toys 
+
+            int toySize = 16;
+
+            e.Graphics.FillEllipse(Brushes.Red, 740, 175, toySize, toySize);
+            e.Graphics.FillEllipse(Brushes.Gold, 840, 170, toySize, toySize);
+            e.Graphics.FillEllipse(Brushes.DeepSkyBlue, 792, 185, toySize, toySize);
+            e.Graphics.FillEllipse(Brushes.Magenta, 760, 130, toySize, toySize);
+            e.Graphics.FillEllipse(Brushes.Orange, 820, 125, toySize, toySize);
+            e.Graphics.FillEllipse(Brushes.Yellow, 785, 85, toySize, toySize);
 
 
             double x1 = 570, y1 = 300,
@@ -120,30 +132,41 @@ namespace Lab_5
             e.Graphics.FillPolygon(Brushes.Pink, rotatingTriangle);
 
 
-
-            //Людина, яка підстрибує і махає руками
-
-            int baseX = 800; 
+            //  ЛЮДИНА, ЯКА ПІДСТРИБУЄ І МАХАЄ РУКАМИ В ТАКТ СТРИБКА
+            int baseX = 800;
             int baseY = 350;
 
-            int jumpHigh = (int)(Math.Abs(Math.Sin(angle * Math.PI / 180.0)) * 50);
-            int currentY = baseY - jumpHigh; 
+            // Рахуємо єдину фазу стрибка від 0 до 1
+            double jumpPhase = Math.Abs(Math.Sin(angle * 4 * Math.PI / 180.0));
 
-            // Голова
+            // Від висоти фази залежить висота підйому тазу до 50 пікселів
+            int jumpHigh = (int)(jumpPhase * 50);
+            int currentY = baseY - jumpHigh;
+
+            // Малюємо тіло 
             e.Graphics.DrawEllipse(Pens.Black, baseX - 15, currentY - 30, 30, 30);
-            // Тулуб
             e.Graphics.DrawLine(Pens.Black, baseX, currentY, baseX, currentY + 50);
-            // Ноги
-            e.Graphics.DrawLine(Pens.Black, baseX, currentY + 50, baseX - 20, currentY + 90); // Ліва нога
-            e.Graphics.DrawLine(Pens.Black, baseX, currentY + 50, baseX + 20, currentY + 90); // Права нога
+            e.Graphics.DrawLine(Pens.Black, baseX, currentY + 50, baseX - 20, currentY + 90);
+            e.Graphics.DrawLine(Pens.Black, baseX, currentY + 50, baseX + 20, currentY + 90);
 
-            int waveOffset = (int)(Math.Cos(angle * Math.PI / 180.0) * 25);
+            // РУКИ, синхронізовані з фазою
+            int armLength = 35;
+            int shoulderY = currentY + 15;
 
-            // Ліва рука
-            e.Graphics.DrawLine(Pens.Black, baseX, currentY + 15, baseX - 30, currentY + 30 + waveOffset);
-            // Права рука 
-            e.Graphics.DrawLine(Pens.Black, baseX, currentY + 15, baseX + 30, currentY + 30 - waveOffset);
+            // Замість окремого синуса беремо ту ж саму jumpPhase
+            // Множимо на 0.6 радіан , щоб обмежити амплітуду підняття рук
+            double swing = jumpPhase * 0.6;
 
+            // Коли jumpPhase = 0, swing = 0 (руки в базовій позиції біля тулуба)
+            // Коли jumpPhase = 1, swing = 0.6 (руки підняті в сторони)
+            int leftHandX = baseX + (int)(armLength * Math.Cos(2.35 + swing));
+            int leftHandY = shoulderY + (int)(armLength * Math.Sin(2.35 + swing));
+
+            int rightHandX = baseX + (int)(armLength * Math.Cos(0.78 - swing));
+            int rightHandY = shoulderY + (int)(armLength * Math.Sin(0.78 - swing));
+
+            e.Graphics.DrawLine(Pens.Black, baseX, shoulderY, leftHandX, leftHandY);
+            e.Graphics.DrawLine(Pens.Black, baseX, shoulderY, rightHandX, rightHandY);
 
 
         }
